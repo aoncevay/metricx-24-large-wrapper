@@ -1,7 +1,18 @@
 ---
 license: apache-2.0
 ---
-```cat pytorch_model.part_* > pytorch_model.bin```
+
+## Mirror note: rebuild the weights first
+
+This is a mirror of https://huggingface.co/google/metricx-24-hybrid-large-v2p6, with the `mt5-large` tokenizer. GitHub does not accept files over 100 MB, so `pytorch_model.bin` (4,918,511,321 bytes) is stored as pieces in a folder with the same name. No Git LFS is needed. After cloning, run:
+
+```bash
+sh rebuild.sh
+```
+
+It joins the pieces, checks them against `SHA256SUMS`, and puts the file where the model expects it. The rest of this file is the original model card.
+
+---
 
 # MetricX-24 (Large)
 
